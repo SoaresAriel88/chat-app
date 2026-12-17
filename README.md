@@ -1,35 +1,54 @@
-# chat_real_time_flutter_app
+# chat-app
 
-A new Flutter project.
+Flutter mobile app of a multi-tenant, real-time omnichannel chat platform. It talks to [chat-api](https://github.com/SoaresAriel88/chat-api) over REST and Socket.IO.
 
-## Getting Started
+Part of the [chat-omnichannel](https://github.com/SoaresAriel88/chat-omnichannel) project.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Account flow:** register, email verification, login, forgot password and reset password.
+- **Real-time chat:** new messages, joining rooms, sending messages, typing indicator and online users.
+- **Attachments:** pick files, record audio and send them to a conversation.
+- **Push notifications:** Firebase Cloud Messaging with local notifications.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter (Dart `^3.12`), provider, dio, socket_io_client, firebase_core, firebase_messaging, flutter_local_notifications, audioplayers, record, file_picker and flutter_image_compress.
 
-## Firebase
+## Getting started
 
-Os arquivos reais do Firebase não são versionados, e o app **não compila sem eles** (`lib/main.dart` importa `lib/firebase_options.dart`, e o build Android exige `android/app/google-services.json`).
+### Requirements
 
-Para gerá-los com o seu próprio projeto Firebase:
+- Flutter SDK
+- A running [chat-api](https://github.com/SoaresAriel88/chat-api)
+- Your own Firebase project
+
+### Firebase configuration
+
+The Firebase configuration files are not committed. Create your own Firebase project and generate them with the FlutterFire CLI:
 
 ```bash
 dart pub global activate flutterfire_cli
 flutterfire configure
 ```
 
-O comando cria `lib/firebase_options.dart`, `android/app/google-services.json` e `firebase.json`. Também é possível baixar o `google-services.json` (e o `GoogleService-Info.plist`, para iOS, em `ios/Runner/`) no console do Firebase. Os arquivos `*.example` mostram o formato esperado, com valores falsos.
+The repository includes `*.example` files that show the expected structure with placeholder values. The app does not build without the real configuration.
 
-## Configuração e segurança
+### Run
 
-- Este app não usa arquivo `.env`. Se passar a usar, versione apenas um `.env.example`.
-- Nunca versione os arquivos reais do Firebase, chaves de assinatura (`key.properties`, `*.jks`), sessões do WhatsApp ou uploads.
+Set the API and socket addresses in `lib/environment.dart`, then:
+
+```bash
+flutter pub get
+flutter run
+```
+
+## Known limitations
+
+- Message edit, delete and reactions are available in the web client but not in the mobile app yet.
+- API and socket addresses are set in `lib/environment.dart` instead of environment variables.
+- There are no automated tests yet.
+
+## Author
+
+Ariel Soares Lobo · [LinkedIn](https://linkedin.com/in/ariel-soares772) · [GitHub](https://github.com/SoaresAriel88)
