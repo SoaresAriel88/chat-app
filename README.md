@@ -49,6 +49,10 @@ flutter run
 - API and socket addresses are set in `lib/environment.dart` instead of environment variables.
 - There are no automated tests yet.
 
+## Repository history
+
+This repository is a clean snapshot of the project. The original development history was not published.
+
 ## Author
 
 Ariel Soares Lobo · [LinkedIn](https://linkedin.com/in/ariel-soares772) · [GitHub](https://github.com/SoaresAriel88)
